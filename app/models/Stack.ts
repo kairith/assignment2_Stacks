@@ -5,35 +5,43 @@ export class Stack<T> {
        this.items = [...initialItems];
      }
    
-     push(item: T): void { // use stack operation push to add new item
+     // Push a new item onto the top of the stack (LIFO)
+     push(item: T): void {
        this.items.push(item);
      }
    
-     pop(): T | undefined { // use pop to remove the last item in 
+     // Pop (remove and return) the top item from the stack
+     pop(): T | undefined {
        return this.items.pop();
      }
    
-     peek(): T | undefined { // use peek to view the last item in the stack without removing it
+     // Peek at the top item without removing it
+     peek(): T | undefined {
        return this.items[this.items.length - 1];
      }
    
-     isEmpty(): boolean { // use isEmpty to check if the stack is empty
+     // Check whether the stack has no items
+     isEmpty(): boolean {
        return this.items.length === 0;
      }
    
-     size(): number { // use size to get the number of items in the stack
+     // Return the number of items currently in the stack
+     size(): number {
        return this.items.length;
      }
    
-     clear(): void { // use clear to remove all items from the stack
+     // Remove all items from the stack
+     clear(): void {
        this.items = [];
      }
    
-     toArray(): T[] { // use toArray to get a copy of the items 
+     // Return a shallow copy of the stack items as an array
+     toArray(): T[] {
        return [...this.items];
      }
    
-     clone(): Stack<T> { // use clone to create a new stack with the same items
+     // Create a new Stack instance with the same items (for immutable React state updates)
+     clone(): Stack<T> {
        return new Stack<T>(this.items);
      }
 

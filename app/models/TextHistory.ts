@@ -1,40 +1,46 @@
 import Stack from "./Stack";
 
-export class TextHistory { // create a class TextHistory to manage the text history with undo and redo functionality
+// Manages text history using two LIFO stacks for undo and redo operations
+export class TextHistory {
   private undoStack: Stack<string>;
   private redoStack: Stack<string>;
   private currentText: string;
 
   constructor(
     currentText: string = "",
-    undoStack: Stack<string> = new Stack<string>(), // call the Stack class to create a new stack for undo 
-    redoStack: Stack<string> = new Stack<string>() // call the Stack class to create a new stack for redo
+    undoStack: Stack<string> = new Stack<string>(), // stores previous text states for undo
+    redoStack: Stack<string> = new Stack<string>() // stores undone text states for redo
   ) {
-    this.currentText = currentText;  // define construtor to the current text, undo stack, and redo stack
+    // Initialize the current text and both stacks
+    this.currentText = currentText;
     this.undoStack = undoStack;
     this.redoStack = redoStack;
   }
 
-  write(newText: string): void { // create method ( write ) to allow stack in input 
+  // Record a new text change: save old text to undo stack and clear redo history
+  write(newText: string): void {
     if (newText === this.currentText) return;
     this.undoStack.push(this.currentText);
     this.currentText = newText;
     this.redoStack.clear();
   }
 
-  undo(): void { // create method ( undo ) 
-    if (this.undoStack.isEmpty()) return; 
-    this.redoStack.push(this.currentText); // push the current text to the redo stack before undoing
+  // Revert to the previous text state from the undo stack
+  undo(): void {
+    if (this.undoStack.isEmpty()) return;
+    this.redoStack.push(this.currentText); // save current text to redo stack before undoing
     this.currentText = this.undoStack.pop()!;
   }
 
-  redo(): void { // create method ( redo )
-    if (this.redoStack.isEmpty()) return; 
-    this.undoStack.push(this.currentText); // posh the current text to the undo stack before redoing
+  // Restore the most recently undone text state from the redo stack
+  redo(): void {
+    if (this.redoStack.isEmpty()) return;
+    this.undoStack.push(this.currentText); // save current text back to undo stack before redoing
     this.currentText = this.redoStack.pop()!;
   }
 
-  getText(): string { // get the text after both method run 
+  // Return the current text value
+  getText(): string {
     return this.currentText;
   }
 

@@ -7,15 +7,17 @@ import {TextHistory} from "../models/TextHistory";
 export default function UndoRedoEditor() {
   const [history, setHistory] = useState<TextHistory>(() => new TextHistory());
 
-  function handleInputChange(newText: string): void { // create method ( handleInputChange ) to handle the input change and update the history
+  // Store the new text change in history for future undo/redo operations
+  function handleInputChange(newText: string): void {
     setHistory((prev) => {
-      const next = prev.clone(); // call clone to check prev or next if same item
+      const next = prev.clone(); // clone prev so React receives a new object reference and re-renders without mutating state
       next.write(newText);
       return next;
     });
   }
 
-  function undo(): void {  // create function undo to handle the undo action and update the history
+  // Move back to the previous recorded text state
+  function undo(): void {
     setHistory((prev) => {
       const next = prev.clone();
       next.undo();
@@ -23,7 +25,8 @@ export default function UndoRedoEditor() {
     });
   }
 
-  function redo(): void { // create function redo to handle the redo action and update the history
+  // Move forward to a previously undone text state if available
+  function redo(): void {
     setHistory((prev) => {
       const next = prev.clone();
       next.redo();
@@ -31,9 +34,9 @@ export default function UndoRedoEditor() {
     });
   }
 
-  // useEffect to add event listener for keyboard shortcuts (Ctrl+Z for undo and Ctrl+Y for redo) and clean up the event listener on unmount
-  useEffect(() => { 
-    function handleKeyDown(e: KeyboardEvent) { // call KeyboardEvent to handle the keyboard event and check if the key pressed is Ctrl+Z or Ctrl+Y
+  // Register global keyboard shortcuts (Ctrl/Cmd+Z for undo, Ctrl/Cmd+Y or Shift+Z for redo) and clean up on unmount
+  useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent) { // listen for modifier key combinations (Ctrl or Cmd)
       if (!(e.ctrlKey || e.metaKey)) return;
       const key = e.key.toLowerCase();
 
@@ -46,7 +49,7 @@ export default function UndoRedoEditor() {
       }
     }
 
-    window.addEventListener("keydown", handleKeyDown); // add event listener for keydown event and call handleKeyDown function
+    window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
