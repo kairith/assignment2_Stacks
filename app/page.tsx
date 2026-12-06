@@ -1,11 +1,13 @@
 
-import UndoRedoEditor from "./components/UndoRedoEditor";
+// import UndoRedoEditor from "./components/UndoRedoEditor";
 import BrowserNavigation from "./components/BrowserNavigation";
+import ModelStack from "./components/ModelStack";
 export default function Home() {
   return (
     <main>
       {/* <UndoRedoEditor /> */}
-      <BrowserNavigation />
+      {/* <BrowserNavigation /> */}
+      <ModelStack />
     </main>
   );
 }
